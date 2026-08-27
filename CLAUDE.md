@@ -38,11 +38,40 @@ Recorded so the decision isn't relitigated later.
 - Caveat: `redditinc.com` and `web.archive.org` were unreachable from this
   environment; findings come from secondary sources. Verify before relying on them.
 
-### Chosen source
+### Chosen source — Amazon Reviews 2023 (McAuley Lab, UCSD)
 
-<!-- Fill after the Phase 0 decision. Record for each source: terms URL, licence,
-     rate limits, attribution requirement, deletion/retention obligation, and
-     whether LLM processing is permitted. -->
+Decided 2026-08-26 after ruling out Reddit.
+
+- **Dataset:** `McAuley-Lab/Amazon-Reviews-2023` on HuggingFace
+- **Scale:** 571.5M reviews, 54.5M users, 48.2M items, 33 categories, May 1996 - Sept 2023
+- **Citation (required):** Hou et al. 2024, "Bridging Language and Items for Retrieval
+  and Recommendation", arXiv:2403.03952
+- **Licence: NONE DECLARED.** Verified against the HF API, not just the card - no
+  `license` field, no license tag, ungated. This is recorded as a known risk, not a
+  clean bill of health.
+
+**Why accepted despite that:** openly distributed by a university lab, ungated, ~44k
+downloads, underpins hundreds of published papers, and Amazon has never moved against
+it - unlike Reddit, which killed Pushshift with CFAA threats. Practical risk is
+materially lower. This is a judgement call, made deliberately and on the record.
+
+**Mandatory mitigations - these are invariants, not suggestions:**
+
+1. **Never commit or redistribute raw review data.** The repo holds code and derived
+   aggregates only. `data/` is gitignored and stays that way.
+2. **README states provenance honestly** - citation, and the licence status named
+   plainly rather than glossed.
+3. **Work from a category subset**, never the full 571M corpus.
+
+**Known limitations accepted with this source:**
+
+- Reviews are flat. No threading, so no comment-tree or parent-context modelling.
+- Corpus ends Sept 2023. It is a historical corpus with no live component; there is
+  no incremental-freshness story unless a second source is added.
+
+**Also ruled out:** Amazon's own `amazon-reviews-pds` S3 bucket (withdrawn, 403
+confirmed) and the Multilingual Amazon Reviews Corpus (no longer hosted by Amazon).
+The clean first-party provenance option no longer exists.
 
 ## Source-selection rule
 
