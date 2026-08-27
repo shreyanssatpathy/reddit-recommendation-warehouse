@@ -1,0 +1,51 @@
+# --- Secrets: never commit these ---
+.env
+.env.*
+!.env.example
+*.pem
+secrets/
+praw.ini
+
+# --- Data: too large for git, and often licence-encumbered ---
+data/
+*.zst
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# --- dbt ---
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# --- LLM cache (regenerable, can be large) ---
+.cache/
+llm_cache/
+
+# --- macOS / editors ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# --- R ---
+.Rhistory
+.RData
+.Rproj.user/
